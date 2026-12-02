@@ -1,0 +1,57 @@
+// example_math: a small, pure integer library. It is the sample module of the extension template:
+// replace it with your own modules, and document every one of them in SPEC.md (§2 and §4).
+//
+// Every function here is pure: no effects, no allocation. A function that can fail returns a
+// (boolean, value) pair instead of crashing (fail soft, never fail silent): `false` means the
+// value is meaningless and must not be used.
+
+export clamp/3;
+export gcd/2;
+export safe_div/2;
+export is_even/1;
+
+// x, limited to the range lo..hi (both ends included). When lo > hi the result is lo.
+fn clamp(x: int64, lo: int64, hi: int64) -> int64 {
+    case x < lo of {
+        true -> lo;
+        false -> case x > hi of {
+            true -> case hi < lo of {
+                true -> lo;
+                false -> hi
+            };
+            false -> x
+        }
+    }
+}
+
+fn abs_value(x: int64) -> int64 {
+    case x < 0 of {
+        true -> 0 - x;
+        false -> x
+    }
+}
+
+fn gcd_go(a: int64, b: int64) -> int64 {
+    case b == 0 of {
+        true -> a;
+        false -> gcd_go(b, a % b)
+    }
+}
+
+// The greatest common divisor of a and b, always >= 0. gcd(0, 0) is 0.
+fn gcd(a: int64, b: int64) -> int64 {
+    gcd_go(abs_value(a), abs_value(b))
+}
+
+// a / b, rounded toward zero. (false, 0) when b is 0.
+fn safe_div(a: int64, b: int64) -> (boolean, int64) {
+    case b == 0 of {
+        true -> (false, 0);
+        false -> (true, a / b)
+    }
+}
+
+// true when x is divisible by 2 (negative numbers included).
+fn is_even(x: int64) -> boolean {
+    (x % 2) == 0
+}
