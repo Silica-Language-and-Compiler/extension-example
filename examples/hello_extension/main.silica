@@ -1,0 +1,23 @@
+// A program that uses this extension the way its users will: installed with `silica install`
+// into ./ext/extension-example/ next to this file. CI runs it against the release zip it has
+// just built, so a zip that is missing a module, or exports the wrong arity, fails the build.
+//
+//   tools/package.sh
+//   cd examples/hello_extension
+//   silica install ../../dist/extension-example.zip
+//   silica run .
+
+use example_math;
+
+fn main() -> atom {
+    sequence proc[device_io]
+        _: atom <- print("gcd(84, 36) = ");
+        _: atom <- print_int64(example_math@gcd(84, 36));
+        _: atom <- println("");
+        _: atom <- print("clamp(250, 0, 100) = ");
+        _: atom <- print_int64(example_math@clamp(250, 0, 100));
+        _: atom <- println("")
+    produces
+        pure :ok
+    end
+}
