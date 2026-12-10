@@ -1,5 +1,5 @@
 // A program that uses this extension the way its users will: installed with `silica install`
-// into ./ext/extension-example/ next to this file. CI runs it against the release zip it has
+// into ./ext/example/ next to this file. CI runs it against the release zip it has
 // just built, so a zip that is missing a module, or exports the wrong arity, fails the build.
 //
 //   tools/package.sh

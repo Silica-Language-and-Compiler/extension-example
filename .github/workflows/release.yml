@@ -58,7 +58,7 @@ jobs:
       matrix:
         include:
           - platform: macos-applesilicon
-            runner: macos-26
+            runner: macos-latest
           - platform: linux-aarch64
             runner: ubuntu-24.04-arm
           - platform: linux-x86_64
@@ -181,7 +181,7 @@ jobs:
             echo "## Install"
             echo
             echo '```bash'
-            echo "silica install ${name}            # the latest release, into ./ext/${name}/"
+            echo "silica install ${name}            # the latest release, into ./ext/${name#extension-}/"
             echo "silica install ${name} -v ${tag}"
             echo '```'
             echo

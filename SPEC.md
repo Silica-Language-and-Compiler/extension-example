@@ -66,9 +66,11 @@ silica.bom [modules].exports that this document does not mention as `module_name
 #### 1.4.1 Installing with the CLI
 
 ```bash
-silica install extension-example              # the latest release, into ./ext/extension-example/
+silica install extension-example              # the latest release, into ./ext/example/
 silica install extension-example -v v0.1.0    # a given release
 ```
+
+The `extension-` prefix may be left out: `silica install` adds it to a plain name.
 
 #### 1.4.2 Module Resolution
 
@@ -341,7 +343,7 @@ the correct form. This section is the most useful one for generated code: keep i
 
 ### 10.1 Version Numbers
 
-Releases are tagged `vMAJOR.MINOR.PATCH`. Every merge into `main` releases the next patch. A release that removes or changes an export raises MAJOR; one that adds an export raises MINOR. The version of an installed copy is in `ext/extension-example/silica.bom`.
+Releases are tagged `vMAJOR.MINOR.PATCH`. Every merge into `main` releases the next patch. A release that removes or changes an export raises MAJOR; one that adds an export raises MINOR. The version of an installed copy is in `ext/example/silica.bom`.
 
 ### 10.2 Stability of Exports
 
