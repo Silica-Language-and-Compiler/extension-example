@@ -4,7 +4,7 @@ The template for Silica extensions: reusable libraries, written in Silica, that 
 with `silica install`. Start a new extension from it with the CLI:
 
 ```bash
-silica init --extension my-extension     # creates ./my-extension/ from the latest template release
+silica init --extension my-filters       # creates ./my-filters/, named extension-my-filters
 ```
 
 Its sample library, `example_math`, is a few pure integer functions. Replace it with your own.
@@ -40,7 +40,8 @@ Every merge into `main` that passes the tests is released by the
 
 - **`<name>.zip`**: the modules of `src/` (keeping their paths, without tests), `SPEC.md`,
   `silica.bom` with the release version written in, and the files in `[release].include`.
-  `silica install <name>` downloads it into a project's `ext/<name>/`.
+  `silica install <name>` downloads it into a project's `ext/<name>/`, without the `extension-`
+  prefix (which may also be left out of the name given to `silica install`).
 - **`SPEC.md`**, on its own.
 - **`extension-template.zip`**, in this repository only: the whole repository, for
   `silica init --extension`.
@@ -57,8 +58,11 @@ is mentioned in `SPEC.md`, so a release never ships a module its users cannot re
 2. List the modules users may `use` in `silica.bom` under `[modules].exports`.
 3. Rewrite `SPEC.md`: keep its numbered sections and delete the `TEMPLATE` comments.
 4. Check `[package]` in `silica.bom`: `repository`, `description`, `authors`, `license`.
-5. Push to a GitHub repository named like `[package].name`. The first merge into `main`
-   releases `v0.1.0`, and then `silica install <owner>/<name>` works for anyone.
+5. Push to a GitHub repository named like `[package].name`, which starts with `extension-`
+   (`silica init --extension` adds the prefix). The first merge into `main` releases `v0.1.0`,
+   and then `silica install <owner>/<name>` works for anyone. In the Silica-Language-and-Compiler
+   organization the short name is enough: `silica install my-filters` installs
+   `extension-my-filters`.
 
 ## License
 

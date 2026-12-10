@@ -181,7 +181,7 @@ jobs:
             echo "## Install"
             echo
             echo '```bash'
-            echo "silica install ${name}            # the latest release, into ./ext/${name}/"
+            echo "silica install ${name}            # the latest release, into ./ext/${name#extension-}/"
             echo "silica install ${name} -v ${tag}"
             echo '```'
             echo
